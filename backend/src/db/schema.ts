@@ -69,7 +69,7 @@ export const commentRelations = relations(comments, ({ one }) => ({
     product: one(products, { fields:[comments.productId], references:[products.id] }),   // 1 comment -> 1 product
 }));
 
-// Ekstraktovanje tipova iz tabela i relacija
+// Eksportovanje tipova iz tabela i relacija
 export type User = typeof users.$inferSelect;   // User tip koji sadrzi sve kolone iz users tabele
 export type NewUser = typeof users.$inferInsert;   // NewUser tip koji sadrzi sve kolone iz users tabele ali vrednosti name, image, createdAt, updatedAt mogu biti undefined
 
@@ -78,5 +78,3 @@ export type NewProduct = typeof products.$inferInsert; // id, createdAt, updated
 
 export type Comment = typeof comments.$inferSelect;   // Comment tip koji sadrzi sve kolone iz comments tabele
 export type NewComment = typeof comments.$inferInsert; // id, createdAt mogu biti undefined
-
-// 1:10:00
