@@ -6,8 +6,14 @@ import ProductPage from "./pages/ProductPage"
 import ProfilePage from "./pages/ProfilePage"
 import CreatePage from "./pages/CreatePage"
 import EditProductPage from "./pages/EditProductPage"
+import useAuthReq from "./hooks/useAuthReq"
+import useUserSync from "./hooks/useUserSync"
 
 function App() {
+  const { isClerkLoaded, isSignedIn } = useAuthReq() // hook koji ce da doda token u header za svaki request
+  useUserSync() // hook koji ce da sinhronizuje korisnika sa backendom kada se uloguje
+
+  if(!isClerkLoaded) return null;
 
   return (
     <div className="min-h-screen bg-base-100">
