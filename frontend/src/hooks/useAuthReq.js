@@ -1,26 +1,28 @@
-import { useAuth, useUser } from '@clerk/react';
-import { useEffect } from "react";
+import { useAuth, useUser } from '@clerk/react';    // useAuth hook - daje informacije o tome da li je korisnik ulogovan    // useUser hook - daje informacije o samom korisniku
+import { useEffect } from "react";  // useEffect hook - da reagujes na promene u auth-u i da sinhronizujes korisnika sa backendom
 import api from "../lib/axios";
 
 let isInterceptorRegistered = false;
 
-// hook koji ce da doda token u header za svaki request
+// hook koji priprema svaki zahtev ka backendu tako što mu dodaje Clerk token.
 function useAuthReq() {
-    const { isSignedIn, getToken, isLoaded } = useAuth();
+    const { isSignedIn, getToken, isLoaded } = useAuth(); // da li je korisnik ulogovan | f-ja koja vraca token | da li je Clerk ucitan
 
     // include the token to the request headers
     useEffect(() => {
         if (isInterceptorRegistered) return;
         isInterceptorRegistered = true;
-
-        const interceptor = api.interceptors.request.use(async (config) => {
-            if (isSignedIn) {
-                const token = await getToken();
+        
+        // prolazi svaki HTTP zahtev pre nego što napusti aplikaciju i ode na server. 
+        // ovde mu je uloga da automatski ubaci autentifikacioni token u  (header) svakog zahteva ka backendu, bez potrebe da to pišeš ručno pri svakom pozivu.
+        const interceptor = api.interceptors.request.use(async (config) => {    // pre bilo kakvog requesta izvrsi ovu funkciju
+            if (isSignedIn) {                       
+                const token = await getToken();     // ako je ulogovan uzmi njegov token iz Clerk-a 
                 if (token) {
-                    config.headers.Authorization = `Bearer ${token}`;
+                    config.headers.Authorization = `Bearer ${token}`;   // i ubaci ga u header zahteva
                 }
             }
-            return config;
+            return config;      // vratis izmenjeni config da bi axios mogao da nastavi sa slanjem zahteva ka backendu
         });
 
         return () => { // clean up metoda
@@ -29,7 +31,7 @@ function useAuthReq() {
         };
     }, [isSignedIn, getToken]);
 
-    return { isSignedIn, isClerkLoaded: isLoaded };
+    return { isSignedIn, isClerkLoaded: isLoaded }; // isClerkLoaded: isLoaded - je zapravo promena imena varijable
 }
 
 export default useAuthReq;
