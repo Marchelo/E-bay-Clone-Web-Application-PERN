@@ -1,4 +1,5 @@
 import api from "./axios";
+// ovde idu svi api pozivi ka backendu, da bi ih koristio u hookovima i komponentama
 
 // USERS API
 export const syncUser = async (userData) => {

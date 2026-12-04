@@ -1,5 +1,5 @@
 import axios from 'axios';
-
+// napravis axios instancu
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
     withCredentials: true, // send cookies with req
